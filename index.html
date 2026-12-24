@@ -54,6 +54,8 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 .fridge-wrap.main-open .clickhere{opacity:0}
 .cavity{position:absolute;inset:2.2%;z-index:4;border-radius:16px;background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(255,255,255,.95),transparent 70%),linear-gradient(180deg,#f4fbff,#e3f0f8 34%,#d2e4f0 72%,#bfd6e6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),inset 18px 0 24px rgba(255,255,255,.55),inset -18px 0 24px rgba(90,130,160,.25),inset 0 -22px 34px rgba(70,130,170,.30);padding:3px 5px 4px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .5s ease,transform .5s ease,visibility .5s}
 .comp.open .cavity{opacity:1;visibility:visible;transform:scale(1)}
+.comp:not(.open) .cavity,.comp:not(.open) .cavity *{pointer-events:none!important;visibility:hidden!important}
+.comp.open .cavity{pointer-events:auto}
 .lightstrip{width:37%;max-width:190px;height:12px;border-radius:6px;background:#d9f1ff;box-shadow:0 0 18px 7px rgba(217,241,255,.95);margin:0 auto 6px}
 .drawer .lightstrip{height:8px}
 .cavity-head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
@@ -403,7 +405,7 @@ function showSection(key){
   }
   openPanel(s.title,cardsHTML(s.cards));
 }
-$$(".food").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();showSection(b.dataset.section);}));
+$$(".food").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const comp=b.closest(".comp");if(!comp.classList.contains("open")){setComp(comp,true);return;}showSection(b.dataset.section);}));
 $("#aboutMemo").addEventListener("click",e=>{
   e.stopPropagation();
   openPanel("About Julie",
