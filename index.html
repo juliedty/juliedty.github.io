@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 .comp.freezer{top:0;height:29.5%}.comp.main{top:29.5%;height:46.5%}.comp.drawer{top:76%;height:24%;border-bottom:0}
 .front{position:absolute;inset:0;transition:opacity .5s ease,transform .5s ease;cursor:pointer}
 .comp.open .front{opacity:0;pointer-events:none;transform:translateX(-14px)}
-.engraved{position:absolute;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:2.3cqw;letter-spacing:.1em;text-transform:uppercase;color:#8d877d;white-space:nowrap;text-shadow:0 1px 0 #fff,0 -1px 1px rgba(90,80,70,.35);pointer-events:none}
+.engraved{position:absolute;z-index:5;opacity:1;visibility:visible;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:clamp(9px,2.3cqw,13px);line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:#6f6a61;-webkit-text-fill-color:#6f6a61;white-space:nowrap;text-shadow:0 1px 0 #fff,0 -1px 1px rgba(90,80,70,.45);pointer-events:none}
 .handle{position:absolute;left:6%;width:24%;height:2.4cqw;min-height:8px;border-radius:999px;background:linear-gradient(180deg,#fdfdfd,#b9bec4 45%,#7e858d 60%,#d7dbdf);box-shadow:0 3px 5px rgba(70,70,70,.35);pointer-events:none}
 .handle:before,.handle:after{content:"";position:absolute;top:-45%;width:9%;height:190%;border-radius:4px;background:linear-gradient(90deg,#d7dbdf,#8a9199)}
 .handle:before{left:4%}.handle:after{right:4%}
