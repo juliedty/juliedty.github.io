@@ -173,6 +173,23 @@ a{color:#a14d72}
 .food:hover{transform:translateY(-6px) scale(1.04) rotate(-1.5deg);z-index:8}
 .food .tag{margin-top:-9px;padding:1px 6px;box-shadow:0 4px 7px rgba(45,90,130,.34),inset 0 1px 0 #fff}
 .hinge{z-index:5;background:linear-gradient(90deg,#6f8b9c,#e8f2f7 48%,#829dab);box-shadow:2px 3px 6px rgba(60,100,135,.4),inset 0 0 0 1px rgba(255,255,255,.6)}
+
+/* Icon visibility/size correction */
+.cavity{padding:1px 2px 2px}
+.lightstrip{z-index:1!important;height:8px;margin-bottom:1px}
+.lightstrip:after{height:42px;opacity:.55}
+.cavity-head{z-index:6!important;margin:0}
+.cavity-head .ctitle{font-size:clamp(9px,2.2cqw,12px)}
+.close-comp{width:23px;height:23px;flex-basis:23px}
+.shelves{z-index:4!important}
+.shelf:before{z-index:1}
+.shelf:after{z-index:0}
+.food{position:relative;z-index:5;margin:0 -4%}
+.food img{position:relative;z-index:5;width:138%;height:calc(100% - 10px);max-height:calc(100% - 10px);transform:scale(1.28);transform-origin:50% 100%}
+.freezer .food img{width:132%;height:calc(100% - 8px);max-height:calc(100% - 8px);transform:scale(1.18)}
+.main .food img{width:146%;transform:scale(1.36)}
+.drawer .food img{width:138%;transform:scale(1.28)}
+.food .tag{margin-top:-13px}
 </style>
 </head>
 <body>
