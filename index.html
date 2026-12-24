@@ -1,89 +1,475 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Julie Dai — About Julie</title><style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#fdf6ec;color:#333}
-.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
-.fridge{width:min(430px,94vw);height:min(92vh,760px);background:linear-gradient(145deg,#fff,#eef3f6);border:3px solid #cfd8de;border-radius:28px;box-shadow:18px 24px 40px #0002,inset -12px 0 24px #0001;display:flex;flex-direction:column;overflow:hidden;position:relative}
-.comp{position:relative;cursor:pointer;padding:18px;border-bottom:3px solid #d7dee3;background:linear-gradient(160deg,#ffffff,#edf2f5)}
-.freezer{flex:1.05}.main{flex:1.9}.drawer{flex:.55;border-bottom:0}
-.engraved{color:#9aa7ae;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px #fff}
-.handle{position:absolute;right:18px;top:44%;width:64px;height:10px;border-radius:6px;background:#c7d0d6;box-shadow:0 2px 3px #0003}
-.drawer-handle{position:absolute;left:50%;transform:translateX(-50%);top:16px;width:130px;height:10px;border-radius:6px;background:#c7d0d6}
-.name{font-size:30px;font-style:italic;margin-top:26px}.memo2028{position:absolute;right:86px;top:58px;background:#fff8d6;padding:6px 10px;white-space:nowrap;transform:rotate(2deg);box-shadow:0 2px 6px #0002}
-.magnet{position:absolute;font-size:28px}.heart{right:28px;top:52px;color:#f49ac1}.star{left:28px;bottom:18px;color:#a8c8ec}.bow{right:110px;bottom:14px;font-size:24px}
-.about{position:absolute;left:34px;top:74px;width:168px;padding:18px 10px;background:#fff;border:1px solid #ddd;transform:rotate(-2deg);font:700 38px Georgia;color:#444;-webkit-text-stroke:1px #888;cursor:pointer;box-shadow:0 6px 14px #0002}
-.clickhere{position:absolute;left:8px;top:196px;color:#b08d6a;font-style:italic}
-.polaroid{position:absolute;right:26px;bottom:22px;width:128px;background:#fff;padding:7px 7px 4px;transform:rotate(3deg);box-shadow:0 6px 14px #0003;margin:0}
-.polaroid img{width:100%;height:118px;object-fit:cover}.polaroid figcaption{text-align:center;font-size:13px}
-.m1{left:230px;top:70px;color:#f6c453}.m2{left:250px;bottom:36px;color:#b5d99c}.m3{left:36px;bottom:24px;color:#a8c8ec}
-.hint{color:#888;font-size:14px}
-.overlay{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}.overlay[hidden]{display:none}
-.panel{background:#f4fafc;max-width:860px;width:100%;max-height:92vh;overflow:auto;border-radius:20px;padding:24px;box-shadow:inset 0 0 60px #d9edf5}
-.close{float:right;border:0;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
-h1{margin-top:0}h2{border-bottom:2px solid #cfe3ec;padding-bottom:6px}
-.card{background:#fff;border:1px solid #e3e8ea;border-radius:14px;padding:14px 16px;margin:10px 0}
-.card h3{margin:0 0 4px}.org{color:#b08d3e;font-weight:bold}.dates{float:right;background:#eef3f8;border-radius:8px;padding:2px 8px;font-size:13px}
-.food{font-size:30px}.folder{display:inline-block;background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px;margin:8px;cursor:pointer;font-size:17px}
-a{color:#7a4a7e}
-@media(max-width:520px){.about{width:140px;font-size:32px}.polaroid{width:104px}.memo2028{right:70px}}
-</style></head><body>
-<main class="stage"><div class="fridge">
-<div class="comp freezer" data-open="life"><span class="engraved">Life &amp; Personal Growth</span><span class="handle"></span>
-<div class="name">+ julie +</div><div class="memo2028">Class of 2028</div><div class="magnet heart">♥</div><div class="magnet star">★</div><div class="magnet bow">🎀</div></div>
-<div class="comp main" data-open="academic"><span class="engraved">Academic &amp; Professional</span><span class="handle"></span>
-<button class="about" data-open="about">About<br>Julie</button><div class="clickhere">click here! ↪</div>
-<figure class="polaroid"><img src="assets/finland.jpg" alt="Julie in Helsinki"><figcaption>Finland 🇫🇮</figcaption></figure>
-<div class="magnet m1">★</div><div class="magnet m2">♥</div><div class="magnet m3">●</div></div>
-<div class="comp drawer" data-open="creations"><span class="engraved">Creations &amp; Ideas</span><span class="drawer-handle"></span></div>
-</div><p class="hint">Tap a compartment to open it · Last updated December 2026</p></main>
-<div class="overlay" id="overlay" hidden><div class="panel"><button class="close" id="close">✕ Close</button><div id="panelBody"></div></div></div>
-<script>const S={
-about:{t:"About Julie",h:`<p>I am a BA student at the University of Hong Kong (Class of 2028), double majoring in General Linguistics and Psychology, with a minor in Korean Studies. I spent a semester on exchange at the University of Helsinki.</p><p>My interests lie in how language is processed, acquired, and lost — phonology, psycholinguistics, and speech-language pathology. I plan to pursue a master's degree in speech therapy after graduation.</p><p>Contact: <a href="mailto:juliedaity@connect.hku.hk">juliedaity@connect.hku.hk</a><br>Gmail: <a href="mailto:daitszying@gmail.com">daitszying@gmail.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/julie-dai-2a037a292">linkedin.com/in/julie-dai-2a037a292</a></p>`},
-academic:{t:"🍓 Academic & Professional",items:[
-["Education","BA, General Linguistics and Psychology (double major), minor in Korean Studies","The University of Hong Kong","Sep 2024 – Jun 2028 (anticipated)"],
-["Education","Exchange semester","University of Helsinki","2026"],["Education","IB Diploma","Po Leung Kuk Choi Kai Yau School","to Jul 2024"],
-["Research","Intern — one-day placement; transcription and coding exposure with CLAN and ELAN. Learnt how aphasia language data is transcribed and coded.","HKU Aphasia Research and Therapy Laboratory","Jul–Aug 2026 (one day in total)"],
-["Research","Swallowing Therapy Assistant — assisted at swallowing training sessions at elderly centres and supported data collection, under supervision.","HKU Swallowing Research Laboratory","Feb–Jul 2025 (6.25 hours in total)"],
-["Research","Student Intern — supported an RCT on pitch- and rhythm-based music training and phonological and reading skills in Cantonese-speaking kindergarten ESL learners.","HKU Speech and Music Perception Laboratory","Aug–Dec 2025"],
-["Research","Disability health support research assistant (incoming) — training and practicum Jan 2027; participant screening, basic health assessments and baseline questionnaires.","HKJC Charities Trust / HKU School of Nursing","2027 (not started yet)"],
-["Work Experience","Publications Team intern (incoming) — editorial internship: translation, research and writing for festival publications.","Hong Kong Arts Festival","Jan–Mar 2027 (not started yet)"],
-["Work Experience","Student Helper — administrative support and document organisation, with attention to accuracy and confidentiality.","Samuel Li & Co., Solicitors and Notaries","Sep 2026"],
-["Volunteer","Student Volunteer — facilitated inclusive activities for children with special educational needs.","In Stride with SEN (HKU MOHK)","Aug 2023"],
-["Volunteer","Volunteer — homework support for children aged 6–12 with hearing impairments and SEN; activities with children from under-resourced families at The Hub Hong Kong.","HandsOn Hong Kong","Jul 2023 – Oct 2025"],
-["Volunteer","Smart Teens Actions Project Volunteer — taught elderly participants to use mobile phones and apps such as HA GO, KMB, Google Maps and WhatsApp.","MedMind Technology Limited","Nov 2025 – present"],
-["Volunteer","Student Volunteer — helped care for orangutans, including feeding and sanctuary cleanliness.","Bukit Merah Orang Utan Island Foundation","Nov 2023"],
-["Teaching","Chinese Teaching Assistant (volunteer) — assisted on-site Chinese courses (B1, HSK 6), correcting pronunciation and grammar.","University of Helsinki","Jan–May 2026"],
-["Teaching","Private tutoring — Chinese — fable-based writing and five-senses descriptive vocabulary materials for a Primary 4 student.","","Primary 4 student"],
-["Leadership","Vice-President (Internal) & Marketing Officer — connected the Linguistics department with its students through internal events.","HKU Linguistics Society","Nov 2024 – Nov 2025"],
-["Leadership","Student Assistant / Helper; Student Ambassador — Student Host, Peer Impact Network Cantonese tutor, Faculty of Arts event helper. Bronze CEDARS Service Award, 2026.","HKU CEDARS","Sep 2024 – present; Ambassador from Nov 2026"],
-["Courses","HKU: LING1000, LING2027 Phonology, LING2050, LING2053, LING2048, LING2060 · PSYC1004, PSYC2007, PSYC2009, PSYC2019, PSYC2020, PSYC2035 · KORE1001–2002, KORE2038 · CAES9205, CCGL9024, CCCH9001, GEOG1020 (official course names to be added)","University of Hong Kong — BA (2024–2028)",""],
-["Courses","LDA-P307 Modelling Speech Production and Perception · LDA-C310 Language, Cognition and the Brain · KIM-KY335 Multilingualism, Education and Development · LDA-L320 Indo-European Linguistics","University of Helsinki — exchange (2026)",""]]},
-life:{t:"❄ Life & Personal Growth",items:[
-["Finland Exchange","Exchange semester — LDA-P307, LDA-C310, KIM-KY335, LDA-L320.","University of Helsinki","2026"],
-["Finland Exchange","Chinese Teaching Assistant (volunteer) in Helsinki.","University of Helsinki","Jan–May 2026"],
-["Finland Exchange","Finland notes — to write: photos and short notes from the exchange.","",""],
-["Awards","Bronze CEDARS Service Award","HKU CEDARS","2026"],
-["Languages","Cantonese — native · English — near native (IB English A SL grade 6; IELTS 7.5 previously, now expired) · Mandarin — near native · Korean — intermediate (KORE1001–2002) · Finnish — beginner","",""],
-["Skills & Interests","CLAN and ELAN transcription/coding · VocalTractLab speech modelling · Research data collection support · Digital design; Chinese tutoring and materials design","",""],
-["Skills & Interests","How language is processed, acquired and lost; speech-language pathology (planned master's); digital designing","",""]]},
-creations:{t:"🎨 Creations & Ideas",items:[
-["Games I Made","五感與情緒詞彙分類遊戲 — Tetris-style sorting game for my Primary 4 student: 139 words, six categories （視覺/聽覺/觸覺/嗅覺/味覺/情緒）, pinyin, definitions and examples.","",""],
-["Games I Made","詞語筆畫對戰 — Pokémon-style battle game where each Chinese word's damage equals its total stroke count; lock in nouns, verbs and adjectives by typing correct pinyin.","",""],
-["Games I Made","Worksheets for my P4 student — five-senses descriptive writing and vocabulary worksheets around fable homework such as 《醜小鴨》.","",""],
-["My Designs","Inauguration ceremony post · Society product post · Campus tour post (design for HKU tours; also banners, posters and more). Images to be uploaded to assets/ before publishing.","",""],
-["Ideas to Add Later","A “Now” shelf · Korean learning diary · Design & making · Questions I am curious about · Reading shelf · Photo diary — Hong Kong / Helsinki","",""]]}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julie Dai — About Julie</title>
+<meta name="description" content="Julie Dai's fridge portfolio: linguistics, psychology, Korean studies, research, teaching and creations.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:ui-rounded,"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#4a4238;background-color:#f6efe6;background-image:radial-gradient(#e3d3bd 1.6px,transparent 1.7px);background-size:22px 22px;padding:16px 12px 22px;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible,[role="button"]:focus-visible,a:focus-visible{outline:3px solid #e88bb0;outline-offset:2px}
+.window{max-width:1100px;margin:0 auto;background:#fffdf8;border:2px solid #e8d8c8;border-radius:18px;box-shadow:0 18px 44px rgba(120,90,60,.22);overflow:hidden}
+.titlebar{background:linear-gradient(180deg,#fbd3e0,#f7b8cc);padding:10px 16px;display:flex;align-items:center;gap:14px;border-bottom:2px solid #eec3d2}
+.dots{display:flex;gap:7px}
+.dots i{width:13px;height:13px;border-radius:50%;display:block;box-shadow:inset 0 -2px 3px rgba(0,0,0,.18)}
+.dots i:nth-child(1){background:#f28b82}.dots i:nth-child(2){background:#fbd38d}.dots i:nth-child(3){background:#9fd8a8}
+.titlebar .fname{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:#8a4a63;letter-spacing:.04em}
+.stage{padding:26px 14px 8px;display:flex;justify-content:center}
+.footer-hint{text-align:center;font-size:13px;color:#a08b74;padding:10px 12px 18px}
+.fridge-wrap{position:relative}
+.fridge{width:min(560px,94vw,calc((100vh - 170px)*0.80));min-width:min(320px,94vw);aspect-ratio:0.80;background:linear-gradient(105deg,#ffffff 0%,#f4f8fa 55%,#e3edf2 100%);border:3px solid #c9d6dd;border-radius:34px;box-shadow:22px 28px 44px rgba(90,80,70,.28),inset -16px 0 28px rgba(120,150,170,.18),inset 10px 0 20px rgba(255,255,255,.9);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.comp{position:relative;border-bottom:3px solid #d3dee5;background:linear-gradient(160deg,#ffffff,#edf3f6)}
+.comp:last-child{border-bottom:0}
+.comp.freezer{height:29.5%}.comp.main{height:46.5%}.comp.drawer{height:24%}
+.front{position:absolute;inset:0;transition:opacity .5s ease,transform .5s ease}
+.comp.open .front{opacity:0;pointer-events:none;transform:translateX(-14px)}
+.engraved{position:absolute;top:12px;left:0;right:0;text-align:center;color:#93a5ae;font-size:clamp(9px,2.4vw,13px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 0 #fff,0 -1px 1px rgba(90,110,120,.35);padding:0 8px;pointer-events:none}
+.handle{position:absolute;left:16px;width:66px;height:11px;border-radius:7px;background:linear-gradient(180deg,#fdfdfd,#b9c7cf 45%,#8fa5b1 60%,#d7e2e8);box-shadow:0 3px 5px rgba(70,90,100,.35);pointer-events:none}
+.freezer .handle,.main .handle{bottom:16px}
+.drawer-handle{position:absolute;left:50%;transform:translateX(-50%);top:34px;width:46%;height:13px;border-radius:8px;background:linear-gradient(180deg,#fdfdfd,#b9c7cf 45%,#8fa5b1 60%,#d7e2e8);box-shadow:0 3px 5px rgba(70,90,100,.35);pointer-events:none}
+.magnet{position:absolute;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));line-height:1}
+.m-heart{color:#f49ac1}.m-star{color:#8fc1e9}.m-dot{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 -3px 5px rgba(0,0,0,.15)}
+.name{position:absolute;left:0;right:0;top:30%;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:clamp(30px,8vw,46px);color:#5b6b73;pointer-events:none}
+.plate2028{position:absolute;top:15%;right:12%;background:#fffdf4;border:2px solid #ead9ae;border-radius:10px;padding:6px 12px;font-weight:700;font-size:clamp(12px,3.2vw,16px);white-space:nowrap;transform:rotate(2deg);box-shadow:0 4px 9px rgba(0,0,0,.14);pointer-events:none}
+.about-memo{position:absolute;left:9%;top:15%;width:45%;min-height:44px;background:#fffef9;border:1.5px solid #e2d9c8;border-radius:4px;transform:rotate(-2deg);box-shadow:0 8px 16px rgba(90,80,60,.2);padding:16px 8px;text-align:center;z-index:3}
+.about-memo span{font-family:Georgia,serif;font-weight:800;font-size:clamp(26px,7vw,42px);line-height:1.12;color:transparent;-webkit-text-stroke:1.6px #7a6a58}
+@supports not (-webkit-text-stroke:1px black){.about-memo span{color:#7a6a58}}
+.calendar{position:absolute;right:6%;top:13%;width:31%;background:#fff;border:1.5px solid #e6dccb;border-radius:8px;box-shadow:0 6px 13px rgba(90,80,60,.18);padding:6px 7px 8px;transform:rotate(1.5deg);pointer-events:none}
+.calendar h3{margin:0 0 4px;text-align:center;font-size:clamp(10px,2.8vw,14px);color:#c45b84}
+.calendar .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center;font-size:clamp(7.5px,2vw,10.5px);color:#6b5f52}
+.calendar .dow{font-weight:800;color:#b09a7d}
+.calendar .today{background:#f49ac1;color:#fff;font-weight:800;border-radius:50%}
+.polaroid{position:absolute;right:7%;bottom:4%;width:24%;min-width:78px;background:#fff;border:1px solid #e4ddd2;padding:6px 6px 4px;transform:rotate(3deg);box-shadow:0 8px 16px rgba(90,80,60,.25);z-index:3;text-align:center}
+.polaroid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:2px}
+.polaroid .cap{font-family:Georgia,serif;font-style:italic;font-size:clamp(12px,3vw,16px);color:#6b5f52;padding-top:3px;display:block}
+.clickhere{position:absolute;left:-100px;top:35.5%;width:150px;z-index:5;pointer-events:none;color:#b07d4f;transition:opacity .4s}
+.clickhere .txt{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:19px;transform:rotate(-7deg);display:block}
+.clickhere svg{display:block;width:150px;height:64px;overflow:visible}
+.fridge-wrap.main-open .clickhere{opacity:0}
+.cavity{position:absolute;inset:3.5%;z-index:4;border-radius:20px;background:linear-gradient(180deg,#eaf7fd 0%,#cfeaf7 45%,#a9d4ec 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),inset 0 18px 30px rgba(255,255,255,.85),inset 0 -22px 34px rgba(70,130,170,.35);padding:12px 14px 10px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .5s ease,transform .5s ease,visibility .5s}
+.comp.open .cavity{opacity:1;visibility:visible;transform:scale(1)}
+.lightstrip{height:7px;border-radius:4px;background:#fff;box-shadow:0 0 18px 7px rgba(255,255,255,.95);margin:0 12% 8px}
+.cavity-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.cavity-head .ctitle{font-size:clamp(10px,2.6vw,13px);font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#3d6b84}
+.temp{margin-left:auto;background:#ffffffcc;border:1.5px solid #9fc9de;color:#2f6d8f;font-weight:800;font-size:12px;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.vent{display:flex;gap:3px}.vent i{width:4px;height:14px;border-radius:2px;background:#8fbcd4;display:block}
+.close-comp{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:2px solid #9fc9de;background:#fff;color:#2f6d8f;font-size:17px;font-weight:800;line-height:1}
+.hinge{position:absolute;right:-3px;width:10px;height:34px;border-radius:4px;background:linear-gradient(90deg,#d7e2e8,#93a9b5)}
+.hinge.h1{top:16%}.hinge.h2{bottom:16%}
+.shelves{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
+.shelf{display:grid;align-items:end;gap:4px;padding:2px 4px 0;border-bottom:7px solid rgba(255,255,255,.72);border-radius:0 0 8px 8px;background:linear-gradient(180deg,transparent 72%,rgba(255,255,255,.38));box-shadow:0 9px 12px -6px rgba(60,110,145,.45)}
+.food{background:none;border:0;padding:2px 1px 5px;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
+.food:hover{background:rgba(255,255,255,.35)}
+.food .emoji{font-size:clamp(32px,8.5vw,50px);line-height:1.08;filter:drop-shadow(0 7px 5px rgba(60,100,130,.35))}
+.drawer .food .emoji,.freezer .food .emoji{font-size:clamp(30px,7.5vw,44px)}
+.food .tag{background:rgba(255,255,255,.94);border:1.5px solid #b9d9e8;color:#33586c;font-size:clamp(9.5px,2.5vw,12.5px);font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap;box-shadow:0 2px 4px rgba(60,110,145,.2)}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(80,64,50,.45);display:flex;align-items:center;justify-content:center;padding:14px}
+.overlay[hidden]{display:none}
+.panel{background:#fffdf8;border:2px solid #ecd9c4;border-radius:18px;box-shadow:0 24px 54px rgba(60,45,30,.35);width:min(780px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.panel-head{background:linear-gradient(180deg,#fdeef3,#fbdce8);padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:2px solid #f0cfdd}
+.panel-head h2{margin:0;font-size:clamp(20px,5vw,27px);color:#7a4a5e}
+.back-btn{margin-left:auto;flex:0 0 auto;background:#fff;border:2px solid #e5aec4;color:#a14d72;font-weight:800;border-radius:999px;padding:9px 14px;min-height:44px}
+.panel-body{overflow-y:auto;padding:16px 18px 20px;line-height:1.55;font-size:15.5px}
+.panel-body p{margin:0 0 12px}
+.card{position:relative;background:#fff;border:1.5px solid #eee0cb;border-radius:14px;padding:14px 16px;margin:0 0 12px;box-shadow:0 3px 9px rgba(120,95,60,.08)}
+.card h3{margin:0 110px 2px 0;font-size:17px;color:#4a4238}
+.card .org{color:#b8860b;font-weight:700;margin:0 0 6px}
+.card .date{position:absolute;top:12px;right:12px;background:#fdf0d5;border:1.5px solid #ecd9a8;color:#8a6d1f;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.card p{margin:0 0 6px}
+.card .lab{font-weight:800;color:#a14d72}
+.big-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 14px}
+.big-link{background:#fdf3e3;border:2px solid #ecd9ae;border-radius:14px;padding:16px;text-align:left;font-weight:800;color:#7a5a20;min-height:64px}
+.big-link small{display:block;font-weight:600;color:#9a8256;margin-top:3px}
+a{color:#a14d72}
+.crumb{font-size:13px;color:#a08b74;margin:0 0 12px;font-weight:700}
+.uni-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.uni-card{background:linear-gradient(160deg,#fff,#fdf3e3);border:2px solid #ecd9ae;border-radius:16px;padding:22px 16px;text-align:center;font-weight:800;font-size:17px;color:#6b543a;min-height:110px}
+.uni-card small{display:block;margin-top:6px;color:#a08b74;font-weight:600}
+.area-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.area-card{border:2px solid #d9e6ee;background:#f2f9fc;border-radius:12px;padding:14px 6px;font-weight:800;color:#33586c;font-size:13.5px;min-height:92px}
+.area-card small{display:block;color:#7d99a8;font-weight:600;margin-top:5px;font-size:11.5px}
+.book-row{display:grid;gap:7px;align-items:start}
+.book{background:none;border:0;padding:0;text-align:center;min-width:0}
+.book .cover{aspect-ratio:.68;border-radius:4px 8px 8px 4px;border-left:5px solid rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 3px;color:#fff;box-shadow:0 5px 10px rgba(90,70,50,.25)}
+.book .cover b{font-size:clamp(8.5px,2.2vw,13px);word-break:break-word;line-height:1.2}
+.book .cover i{font-style:normal;font-size:clamp(7px,1.8vw,9.5px);opacity:.92;line-height:1.25}
+.book .under{display:block;margin-top:6px;font-size:clamp(9px,2.3vw,11.5px);font-weight:700;color:#6b5f52;line-height:1.3;word-break:break-word}
+.detail{background:#f2f9fc;border:1.5px solid #cfe3ee;border-radius:12px;padding:12px 14px;margin-top:14px}
+.nav-row{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+.nav-btn{background:#fff;border:2px solid #e5aec4;color:#a14d72;font-weight:800;border-radius:999px;padding:8px 14px;min-height:44px}
+.desktop{background:linear-gradient(160deg,#bfe3f2,#f9d9e6);border-radius:16px;padding:26px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.folder{background:none;border:0;text-align:center;padding:8px 2px;border-radius:12px;min-height:44px}
+.folder .fic{font-size:clamp(46px,12vw,72px);line-height:1;filter:drop-shadow(0 6px 6px rgba(80,70,90,.3))}
+.folder .fname2{display:block;margin-top:7px;font-weight:800;color:#4a3f55;font-size:clamp(11.5px,3vw,14.5px);line-height:1.3}
+.finder{border:2px solid #d8d2c8;border-radius:14px;overflow:hidden;background:#fff}
+.finder-bar{background:#f1ede6;padding:9px 13px;display:flex;align-items:center;gap:12px;border-bottom:1.5px solid #e2dbd0}
+.finder-bar .dots i{width:12px;height:12px}
+.finder-bar b{font-size:14px;color:#5a5044}
+.doc{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border-bottom:1px solid #f0e8da;text-decoration:none;color:inherit;min-height:44px}
+.doc:last-child{border-bottom:0}
+.doc:hover{background:#fdf6ea}
+.doc .dic{font-size:28px;line-height:1.1}
+.doc h4{margin:0 0 3px;font-size:15.5px;color:#4a4238}
+.doc p{margin:0;font-size:13.5px;color:#7d6f5e}
+.chip{margin-left:auto;flex:0 0 auto;background:#fdeef3;border:1.5px solid #f0c3d4;color:#a14d72;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}
+.note{font-size:13.5px;color:#8a7a63;background:#fdf6ea;border:1.5px dashed #e3d0ae;border-radius:12px;padding:11px 14px;margin-top:14px}
+.placeholder-img{background:repeating-linear-gradient(45deg,#fdf3e3,#fdf3e3 12px,#fbead2 12px,#fbead2 24px);border:2px dashed #e3cfa5;border-radius:12px;min-height:96px;display:flex;align-items:center;justify-content:center;color:#a98c5a;font-weight:700;margin-bottom:9px;text-align:center;padding:10px}
+.about-photo{width:min(420px,100%);border-radius:12px;display:block;margin:0 auto 14px}
+@media (max-width:640px){
+  body{padding:8px 2px 16px}
+  .stage{padding:16px 2px 4px}
+  .clickhere{left:-4px;width:46px;top:34%}
+  .clickhere .txt{font-size:12px}
+  .clickhere svg{width:46px;height:34px}
+  .big-links,.uni-grid{grid-template-columns:1fr}
+  .card h3{margin-right:0}
+  .card .date{position:static;display:inline-block;margin-bottom:7px}
+  .panel-body{padding:14px 13px 18px}
+  .handle{width:46px;left:10px}
+  .food .tag{white-space:normal;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span><span class="fname">julie_fridge.exe</span></div>
+  <main class="stage">
+    <div class="fridge-wrap" id="fridgeWrap">
+      <div class="clickhere" id="clickHere" aria-hidden="true">
+        <span class="txt">click here!</span>
+        <svg viewBox="0 0 150 64" preserveAspectRatio="none"><path d="M8 6 C 55 52, 105 58, 142 34" fill="none" stroke="#b07d4f" stroke-width="3.5" stroke-linecap="round"/><path d="M142 34 L126 30 M142 34 L134 48" fill="none" stroke="#b07d4f" stroke-width="3.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="fridge" id="fridge">
+        <section class="comp freezer" data-comp="freezer">
+          <div class="front" role="button" tabindex="0" aria-expanded="false" aria-label="Open freezer: Life and Personal Growth">
+            <div class="engraved">Freezer · Life &amp; Personal Growth</div>
+            <div class="name">+ julie +</div>
+            <div class="plate2028">Class of 2028</div>
+            <span class="magnet m-heart" style="right:4.5%;top:14%;font-size:30px">♥</span>
+            <span class="magnet m-star" style="left:7%;top:18%;font-size:26px">★</span>
+            <span class="magnet" style="right:9%;bottom:13%;font-size:24px">🎀</span>
+            <span class="magnet m-dot" style="left:20%;bottom:12%;background:#bfe3c8"></span>
+            <span class="magnet m-dot" style="right:24%;top:56%;background:#fbd38d"></span>
+            <div class="handle"></div>
+          </div>
+          <div class="cavity" aria-label="Freezer interior">
+            <div class="lightstrip"></div>
+            <div class="cavity-head"><span class="ctitle">Freezer · Life</span><span class="vent" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="temp">−18°C</span><button class="close-comp" data-close aria-label="Close freezer">✕</button></div>
+            <span class="hinge h1"></span><span class="hinge h2"></span>
+            <div class="shelves"><div class="shelf" style="grid-template-columns:repeat(4,1fr)">
+              <button class="food" data-section="finland" aria-label="Open Finland Exchange"><span class="emoji">🍦</span><span class="tag">Finland Exchange</span></button>
+              <button class="food" data-section="awards" aria-label="Open Awards"><span class="emoji">⭐</span><span class="tag">Awards</span></button>
+              <button class="food" data-section="languages" aria-label="Open Languages"><span class="emoji">🍶</span><span class="tag">Languages</span></button>
+              <button class="food" data-section="skills" aria-label="Open Skills and Interests"><span class="emoji">🥞</span><span class="tag">Skills &amp; Interests</span></button>
+            </div></div>
+          </div>
+        </section>
+
+        <section class="comp main" data-comp="main">
+          <div class="front" role="button" tabindex="0" aria-expanded="false" aria-label="Open fridge: Academic and Professional">
+            <div class="engraved">Fridge · Academic &amp; Professional</div>
+            <button class="about-memo" id="aboutMemo" aria-label="About Julie — open profile and contact"><span>About<br>Julie</span></button>
+            <div class="calendar" aria-hidden="true"><h3>December 2026</h3><div class="grid" id="calGrid"></div></div>
+            <button class="polaroid" id="polaroid" aria-label="Enlarge Finland photo">
+              <img src="assets/finland.jpg" alt="Helsinki Cathedral, Finland"><span class="cap">Finland</span>
+            </button>
+            <span class="magnet m-star" style="left:5%;bottom:26%;font-size:24px;color:#f6c453">★</span>
+            <span class="magnet m-heart" style="left:46%;bottom:9%;font-size:22px;color:#a8c8ec">♥</span>
+            <span class="magnet m-dot" style="left:56%;top:12%;background:#f6b8d0"></span>
+            <span class="magnet" style="left:6%;top:9%;font-size:20px">🎀</span>
+            <div class="handle"></div>
+          </div>
+          <div class="cavity" aria-label="Fridge interior">
+            <div class="lightstrip"></div>
+            <div class="cavity-head"><span class="ctitle">Fridge · Academic</span><span class="vent" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="temp">4°C</span><button class="close-comp" data-close aria-label="Close fridge">✕</button></div>
+            <span class="hinge h1"></span><span class="hinge h2"></span>
+            <div class="shelves">
+              <div class="shelf" style="grid-template-columns:repeat(3,1fr)">
+                <button class="food" data-section="education" aria-label="Open Education, courses and coursework"><span class="emoji">🍎</span><span class="tag">Education</span></button>
+                <button class="food" data-section="research" aria-label="Open Research"><span class="emoji">☕</span><span class="tag">Research</span></button>
+                <button class="food" data-section="work" aria-label="Open Work Experience"><span class="emoji">🍔</span><span class="tag">Work Experience</span></button>
+              </div>
+              <div class="shelf" style="grid-template-columns:repeat(3,1fr)">
+                <button class="food" data-section="volunteer" aria-label="Open Volunteer"><span class="emoji">🧺</span><span class="tag">Volunteer</span></button>
+                <button class="food" data-section="teaching" aria-label="Open Teaching"><span class="emoji">🍱</span><span class="tag">Teaching</span></button>
+                <button class="food" data-section="leadership" aria-label="Open Leadership"><span class="emoji">🍽️</span><span class="tag">Leadership</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="comp drawer" data-comp="drawer">
+          <div class="front" role="button" tabindex="0" aria-expanded="false" aria-label="Open drawer: Creations and Ideas">
+            <div class="engraved">Drawer · Creations &amp; Ideas</div>
+            <div class="drawer-handle"></div>
+            <span class="magnet m-star" style="left:8%;bottom:18%;font-size:22px;color:#9fd8a8">★</span>
+            <span class="magnet m-heart" style="right:8%;bottom:20%;font-size:22px">♥</span>
+            <span class="magnet m-dot" style="right:18%;top:22%;background:#a8c8ec"></span>
+          </div>
+          <div class="cavity" aria-label="Drawer interior">
+            <div class="lightstrip"></div>
+            <div class="cavity-head"><span class="ctitle">Drawer · Creations</span><span class="vent" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="temp">Fresh</span><button class="close-comp" data-close aria-label="Close drawer">✕</button></div>
+            <span class="hinge h1"></span><span class="hinge h2"></span>
+            <div class="shelves"><div class="shelf" style="grid-template-columns:repeat(3,1fr)">
+              <button class="food" data-section="games" aria-label="Open Games I Made"><span class="emoji">🐌</span><span class="tag">Games I Made</span></button>
+              <button class="food" data-section="designs" aria-label="Open My Designs"><span class="emoji">🍰</span><span class="tag">My Designs</span></button>
+              <button class="food" data-section="ideas" aria-label="Open Ideas to Add Later"><span class="emoji">🍵</span><span class="tag">Ideas to Add Later</span></button>
+            </div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div class="footer-hint">Tap a compartment to open it · Last updated December 2026</div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <div class="panel-head"><h2 id="panelTitle"></h2><button class="back-btn" id="backBtn">← Back to shelves</button></div>
+    <div class="panel-body" id="panelBody"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+(function(){
+  const g=$("#calGrid"); let h="";
+  ["S","M","T","W","T","F","S"].forEach(d=>h+='<span class="dow">'+d+"</span>");
+  h+="<span></span><span></span>";
+  for(let d=1;d<=31;d++) h+='<span'+(d===24?' class="today"':"")+">"+d+"</span>";
+  g.innerHTML=h;
+})();
+const wrap=$("#fridgeWrap");
+function setComp(comp,open){
+  comp.classList.toggle("open",open);
+  comp.querySelector(".front").setAttribute("aria-expanded",String(open));
+  if(comp.dataset.comp==="main") wrap.classList.toggle("main-open",open);
+}
+$$(".comp").forEach(comp=>{
+  const front=comp.querySelector(".front");
+  front.addEventListener("click",e=>{
+    if(e.target.closest("#aboutMemo,#polaroid")) return;
+    setComp(comp,true);
+  });
+  front.addEventListener("keydown",e=>{
+    if((e.key==="Enter"||e.key===" ")&&e.target===front){e.preventDefault();setComp(comp,true);}
+  });
+  comp.querySelector("[data-close]").addEventListener("click",e=>{e.stopPropagation();setComp(comp,false);});
+});
+const C=(t,org,date,body)=>({t,org,date,body});
+const SECTIONS={
+education:{title:"🍎 Education",cards:[
+  C("BA, General Linguistics and Psychology (double major), minor in Korean Studies","The University of Hong Kong","Sep 2024 – Jun 2028","Anticipated graduation June 2028."),
+  C("Exchange semester","University of Helsinki","2026",""),
+  C("IB Diploma","Po Leung Kuk Choi Kai Yau School","to Jul 2024","")
+]},
+research:{title:"☕ Research",cards:[
+  C("Intern, HKU Aphasia Research and Therapy Laboratory","The University of Hong Kong","Jul–Aug 2026","<b>one day in total</b>.<br><span class='lab'>What I did:</span> one-day placement; transcription and coding exposure with CLAN and ELAN.<br><span class='lab'>What I learnt:</span> how aphasia language data is transcribed and coded, and why consistent coding matters."),
+  C("Swallowing Therapy Assistant, HKU Swallowing Research Laboratory","The University of Hong Kong","Feb–Jul 2025","<b>6.25 hours in total</b>.<br><span class='lab'>What I did:</span> assisted at swallowing training sessions at elderly centres and supported data collection as part of the team, under supervision.<br><span class='lab'>What I learnt:</span> basics of swallowing support in community elderly settings; careful session and data routines."),
+  C("Student Intern, HKU Speech and Music Perception Laboratory","The University of Hong Kong","Aug–Dec 2025","<span class='lab'>What I did:</span> supported an RCT on pitch- and rhythm-based music training and phonological and reading skills in Cantonese-speaking kindergarten ESL learners.<br><span class='lab'>What I learnt:</span> how an RCT with young children is run and measured."),
+  C("Disability health support research assistant (incoming)","HKJC Charities Trust / HKU School of Nursing","2027","Not started yet. Training and practicum Jan 2027; participant screening, basic health assessments, baseline questionnaires.<br><span class='lab'>What I learnt:</span> to be updated once the role begins.")
+]},
+work:{title:"🍔 Work Experience",cards:[
+  C("Publications Team intern (incoming)","Hong Kong Arts Festival","Jan–Mar 2027","Not started yet. Editorial internship: translation, research and writing for festival publications."),
+  C("Student Helper","Samuel Li &amp; Co., Solicitors and Notaries","Sep 2026","Administrative support and document organisation; accuracy and confidentiality.")
+]},
+volunteer:{title:"🧺 Volunteer",cards:[
+  C("Student Volunteer, In Stride with SEN","HKU MOHK","Aug 2023","Facilitated inclusive activities for children with special educational needs."),
+  C("Volunteer","HandsOn Hong Kong","Jul 2023 – Oct 2025","Homework support for children aged 6–12 with hearing impairments and SEN at the Hong Kong Society for the Deaf; activities with children from under-resourced families at The Hub Hong Kong."),
+  C("Smart Teens Actions Project Volunteer","MedMind Technology Limited","Nov 2025 – present","Taught elderly participants to use mobile phones and apps (HA GO, KMB, Google Maps, WhatsApp)."),
+  C("Student Volunteer","Bukit Merah Orang Utan Island Foundation","Nov 2023","Helped care for orangutans, including feeding and sanctuary cleanliness.")
+]},
+teaching:{title:"🍱 Teaching",cards:[
+  C("Chinese Teaching Assistant (volunteer)","University of Helsinki","Jan–May 2026","Assisted on-site Chinese courses (B1, HSK 6), correcting pronunciation and grammar."),
+  C("Private tutoring — Chinese","Primary 4 student","","Fable-based writing and five-senses descriptive vocabulary materials, picture-book-level words, pinyin with tone marks.")
+]},
+leadership:{title:"🍽️ Leadership",cards:[
+  C("Vice-President (Internal) &amp; Marketing Officer","HKU Linguistics Society","Nov 2024 – Nov 2025","Connected the Linguistics department with its students through internal events; engagement with incoming students."),
+  C("Student Assistant / Helper; Student Ambassador","HKU CEDARS","Sep 2024 – present","Ambassador from Nov 2026. Student Host for official events; Peer Impact Network Cantonese tutor; Faculty of Arts event helper. Bronze CEDARS Service Award, 2026.")
+]},
+finland:{title:"🍦 Finland Exchange",cards:[
+  C("Exchange semester","University of Helsinki","2026","Courses: LDA-P307 Modelling Speech Production and Perception, LDA-C310 Language, Cognition and the Brain, KIM-KY335 Multilingualism, Education and Development, LDA-L320 Indo-European Linguistics."),
+  C("Chinese Teaching Assistant (volunteer) in Helsinki","University of Helsinki","Jan–May 2026","Assisted on-site Chinese courses (B1, HSK 6), correcting pronunciation and grammar."),
+  C("Finland notes — to write","","","Photos and short notes from the exchange (placeholder, to fill).")
+]},
+awards:{title:"⭐ Awards",cards:[C("Bronze CEDARS Service Award","HKU CEDARS","2026","")]},
+languages:{title:"🍶 Languages",cards:[
+  C("Cantonese","","","Native."),
+  C("English","","","Near native (IB English A Language &amp; Literature SL, grade 6; IELTS 7.5 previously, now expired)."),
+  C("Mandarin","","","Near native."),
+  C("Korean","","","Intermediate (minor studies, KORE1001–2002)."),
+  C("Finnish","","","Beginner.")
+]},
+skills:{title:"🥞 Skills & Interests",cards:[
+  C("Skills","","","CLAN and ELAN transcription / coding<br>VocalTractLab speech modelling (coursework)<br>Research data collection support<br>Digital design; Chinese tutoring and materials design"),
+  C("Interests","","","How language is processed, acquired and lost; speech-language pathology (planned master's); digital designing.")
+]},
+games:{title:"🐌 Games I Made",cards:[
+  C("五感與情緒詞彙分類遊戲","","","Five-senses &amp; emotion vocabulary game — Tetris-style sorting game for my Primary 4 student: 139 words across six categories （視覺 / 聽覺 / 觸覺 / 嗅覺 / 味覺 / 情緒）, with pinyin, definitions and example sentences when an answer is wrong."),
+  C("詞語筆畫對戰","","","Stroke-count word battle — Pokémon-style battle game where each Chinese word's damage equals its total stroke count; players lock in nouns, verbs and adjectives by typing the correct pinyin, then battle the computer."),
+  C("Worksheets for my P4 student","","","Five-senses descriptive writing and vocabulary worksheets around fable homework such as 《醜小鴨》.")
+]},
+designs:{title:"🍰 My Designs",cards:[
+  C("Inauguration ceremony post","","","<div class='placeholder-img'>Image to be added</div>"),
+  C("Society product post","","","<div class='placeholder-img'>Image to be added</div>"),
+  C("Campus tour post","","","<div class='placeholder-img'>Image to be added</div>Design for HKU tours; also designed banners, posters and more.")
+]},
+ideas:{title:"🍵 Ideas to Add Later",cards:[
+  C("A “Now” shelf","","","What I am doing this semester, updated each term."),
+  C("Korean learning diary","","","Grammar I finally get, words I like, TOPIK goals."),
+  C("Design &amp; making","","","Posters, teaching materials and digital designs."),
+  C("Questions I am curious about","","","E.g. how language is acquired, processed and lost."),
+  C("Reading shelf","","","Books and papers I have loved, one-line notes."),
+  C("Photo diary","","","Hong Kong / Helsinki.")
+]}
 };
-const coursework={
-"A. Linguistics & Language Studies":[["LING2060 — Xiamen (Hokkien)","Final paper on Xiamen Hokkien phonology, tone sandhi, morphology, lexical features and syntax.","https://juliedty.github.io/essays/ling2060-final-paper.pdf"],["Interlanguage Theory Review with East Asian Languages","Review of interlanguage theory applied to East Asian language learning.","https://juliedty.github.io/essays/interlanguage-essay.pdf"],["Comparing Germanic and Tocharian Case Systems","Indo-European linguistics case study.","https://juliedty.github.io/essays/germanic-tocharian-case.pdf"],["Evolution of Germanic Syntax (V2)","Indo-European linguistics case study.","https://juliedty.github.io/essays/germanic-syntax.pdf"],["The Rise of the Serbian Literary Language Through Vuk Karadžić's Reform","History of Slavic essay on Serbian language standardisation.","https://juliedty.github.io/essays/serbian-literary-language.pdf"]],
-"B. Speech, Phonetics & Language Processing":[["Modelling Cantonese Vowels, Tones, and Affricates in VocalTractLab","LING2004 coursework on modelling speech production and perception.","https://juliedty.github.io/essays/modelling-cantonese-vocaltractlab.pdf"],["How Does the Human Brain Process Language?","Language, Cognition and the Brain essay (1,500 words).","https://juliedty.github.io/essays/brain-process-language.pdf"]],
-"C. Language, Society & Education":[["CCHU9053 — Language in Chinese Media","Course website exploring linguistics in advertisements, with search and analysis examples.","https://daitszying.wixsite.com/mysite"],["Language-in-Education Policy in Post-Handover Hong Kong","Essay on multilingualism, education and development.","https://juliedty.github.io/essays/language-in-education-hong-kong.pdf"]]};
-const ov=document.getElementById('overlay'),body=document.getElementById('panelBody');
-function card(i){return `<div class="card">${i[3]?`<span class="dates">${i[3]}</span>`:''}<h3>${i[1]}</h3>${i[2]?`<div class="org">${i[2]}</div>`:''}</div>`}
-function open(key){const s=S[key];let h=`<h1>${s.t}</h1>`+(s.h||'');
-if(s.items){let last='';for(const i of s.items){if(i[0]!==last){h+=`<h2>${i[0]}</h2>`;last=i[0]}h+=card(i)}}
-if(key==='academic'){h+='<h2>📁 Coursework</h2>'+Object.keys(coursework).map((k,n)=>`<button class="folder" data-folder="${n}">📁 ${k}</button>`).join('')+'<div id="folderBody"></div>'}
-body.innerHTML=h;ov.hidden=false;
-body.querySelectorAll('[data-folder]').forEach(b=>b.onclick=()=>{const k=Object.keys(coursework)[b.dataset.folder];
-document.getElementById('folderBody').innerHTML=`<h2>${k}</h2>`+coursework[k].map(d=>`<div class="card"><h3>${d[2].includes('wixsite')?'🌐':'📄'} <a href="${d[2]}" target="_blank" rel="noopener">${d[0]}</a></h3><p>${d[1]}</p></div>`).join('')});}
-document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();open(el.dataset.open)}));
-document.getElementById('close').onclick=()=>ov.hidden=true;
-ov.addEventListener('click',e=>{if(e.target===ov)ov.hidden=true});
-</script></body></html>
+const FOLDERS=[
+ {id:"A",name:"A. Linguistics & Language Studies",docs:[
+  ["LING2060 — Xiamen (Hokkien)","Final paper examining the linguistic characteristics of Xiamen Hokkien, including phonology, tone sandhi, morphology, lexical features and syntax.","PDF","https://juliedty.github.io/essays/ling2060-final-paper.pdf"],
+  ["Interlanguage Theory Review with East Asian Languages","Review of interlanguage theory applied to East Asian language learning.","PDF","https://juliedty.github.io/essays/interlanguage-essay.pdf"],
+  ["Comparing Germanic and Tocharian Case Systems","Indo-European linguistics case study.","PDF","https://juliedty.github.io/essays/germanic-tocharian-case.pdf"],
+  ["Evolution of Germanic Syntax (V2)","Indo-European linguistics case study.","PDF","https://juliedty.github.io/essays/germanic-syntax.pdf"],
+  ["The Rise of the Serbian Literary Language Through Vuk Karadžić's Reform","History of Slavic essay on Serbian language standardisation.","PDF","https://juliedty.github.io/essays/serbian-literary-language.pdf"]
+ ]},
+ {id:"B",name:"B. Speech, Phonetics & Language Processing",docs:[
+  ["Modelling Cantonese Vowels, Tones, and Affricates in VocalTractLab","Course LING2004 — coursework on modelling speech production and perception.","PDF","https://juliedty.github.io/essays/modelling-cantonese-vocaltractlab.pdf"],
+  ["How Does the Human Brain Process Language?","Language, Cognition and the Brain essay (1,500 words).","PDF","https://juliedty.github.io/essays/brain-process-language.pdf"]
+ ]},
+ {id:"C",name:"C. Language, Society & Education",docs:[
+  ["CCHU9053 — Language in Chinese Media","Course website exploring linguistics in advertisements, with a search function and examples of linguistic analysis in advertisements.","Website","https://daitszying.wixsite.com/mysite"],
+  ["Language-in-Education Policy in Post-Handover Hong Kong","Essay on multilingualism, education and development.","PDF","https://juliedty.github.io/essays/language-in-education-hong-kong.pdf"]
+ ]}
+];
+const PLACEHOLDER="official name to be added";
+const HKU_AREAS=[
+ {name:"General Linguistics",sub:"Major · 6 courses",color:"#7fb3d5",courses:["LING1000","LING2027","LING2050","LING2053","LING2048","LING2060"].map(c=>[c,c==="LING2027"?"Phonology":PLACEHOLDER])},
+ {name:"Psychology",sub:"Major · 6 courses",color:"#a9cce3",courses:["PSYC1004","PSYC2007","PSYC2009","PSYC2019","PSYC2020","PSYC2035"].map(c=>[c,PLACEHOLDER])},
+ {name:"Korean Studies",sub:"Minor · 3 course groups",color:"#f2b8c6",courses:[["KORE1001–1002",PLACEHOLDER],["KORE2001–2002",PLACEHOLDER],["KORE2038",PLACEHOLDER]]},
+ {name:"Others",sub:"Free Electives · 4 courses",color:"#e8b93e",courses:["CAES9205","CCGL9024","CCCH9001","GEOG1020"].map(c=>[c,PLACEHOLDER])}
+];
+const HELSINKI=[
+ ["LDA-P307","Modelling Speech Production and Perception"],
+ ["LDA-C310","Language, Cognition and the Brain"],
+ ["KIM-KY335","Multilingualism, Education and Development"],
+ ["LDA-L320","Indo-European Linguistics"]
+];
+const overlay=$("#overlay"),panelTitle=$("#panelTitle"),panelBody=$("#panelBody"),backBtn=$("#backBtn");
+let lastFocus=null;
+function openPanel(title,html,backLabel){
+  lastFocus=document.activeElement;
+  panelTitle.textContent=title;
+  panelBody.innerHTML=html;
+  panelBody.scrollTop=0;
+  backBtn.textContent=backLabel||"← Back to shelves";
+  overlay.hidden=false;
+  backBtn.focus();
+}
+function closePanel(){overlay.hidden=true;if(lastFocus)lastFocus.focus();}
+backBtn.addEventListener("click",closePanel);
+overlay.addEventListener("click",e=>{if(e.target===overlay)closePanel();});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if(!overlay.hidden)closePanel();
+    else $$(".comp.open").forEach(c=>setComp(c,false));
+  }
+});
+function cardsHTML(cards){
+  return cards.map(c=>'<article class="card">'+(c.date?'<span class="date">'+c.date+"</span>":"")+"<h3>"+c.t+"</h3>"+(c.org?'<p class="org">'+c.org+"</p>":"")+(c.body?"<p>"+c.body+"</p>":"")+"</article>").join("");
+}
+function showSection(key){
+  const s=SECTIONS[key];
+  if(key==="education"){
+    openPanel(s.title,
+      '<div class="big-links">'+
+      '<button class="big-link" id="goCourses">📚 Courses catalogue<small>HKU &amp; Helsinki — browse by area, book by book</small></button>'+
+      '<button class="big-link" id="goCoursework">📁 Coursework<small>Essays and projects in three folders</small></button></div>'+
+      cardsHTML(s.cards));
+    $("#goCourses").addEventListener("click",()=>showCourses("catalogue"));
+    $("#goCoursework").addEventListener("click",()=>showCoursework(null));
+    return;
+  }
+  openPanel(s.title,cardsHTML(s.cards));
+}
+$$(".food").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();showSection(b.dataset.section);}));
+$("#aboutMemo").addEventListener("click",e=>{
+  e.stopPropagation();
+  openPanel("About Julie",
+    "<p>I am a BA student at the University of Hong Kong (Class of 2028), double majoring in General Linguistics and Psychology, with a minor in Korean Studies. I spent a semester on exchange at the University of Helsinki.</p>"+
+    "<p>My interests lie in how language is processed, acquired, and lost — phonology, psycholinguistics, and speech-language pathology. I plan to pursue a master's degree in speech therapy after graduation.</p>"+
+    '<div class="card"><h3>Contact</h3><p><a href="mailto:juliedaity@connect.hku.hk">juliedaity@connect.hku.hk</a><br>Gmail: <a href="mailto:daitszying@gmail.com">daitszying@gmail.com</a><br>LinkedIn: <a href="https://linkedin.com/in/julie-dai-2a037a292" target="_blank" rel="noopener">linkedin.com/in/julie-dai-2a037a292</a></p></div>',
+    "✕ Close");
+});
+$("#polaroid").addEventListener("click",e=>{
+  e.stopPropagation();
+  openPanel("Finland",'<img class="about-photo" src="assets/finland.jpg" alt="Helsinki Cathedral, Finland"><p style="text-align:center;font-style:italic">Helsinki Cathedral — from my exchange semester at the University of Helsinki, 2026.</p>',"✕ Close");
+});
+function bookRow(courses,color){
+  return '<div class="book-row" style="grid-template-columns:repeat('+courses.length+',1fr)">'+
+    courses.map((c,i)=>'<button class="book" data-book="'+i+'"><span class="cover" style="background:'+color+'"><b>'+c[0]+"</b><i>"+c[1]+"</i></span><span class='under'>"+c[0]+"<br>"+c[1]+"</span></button>").join("")+
+    '</div><div id="bookDetail"></div>';
+}
+function bindBooks(courses,uni,area){
+  $$("[data-book]").forEach(b=>b.addEventListener("click",()=>{
+    const c=courses[+b.dataset.book];
+    $("#bookDetail").innerHTML='<div class="detail"><b>'+c[0]+" — "+c[1]+"</b><br>"+uni+(area?" · "+area:"")+"</div>";
+  }));
+}
+function showCourses(view,areaIdx){
+  if(view==="catalogue"){
+    openPanel("📚 Courses",
+      '<div class="nav-row"><button class="nav-btn" id="backEdu">← Education</button></div>'+
+      '<p class="crumb">University Selection</p><div class="uni-grid">'+
+      '<button class="uni-card" id="uniHKU">The University of Hong Kong<small>BA (2024–2028)</small></button>'+
+      '<button class="uni-card" id="uniHEL">University of Helsinki<small>Exchange (2026)</small></button></div>');
+    $("#backEdu").addEventListener("click",()=>showSection("education"));
+    $("#uniHKU").addEventListener("click",()=>showCourses("hku"));
+    $("#uniHEL").addEventListener("click",()=>showCourses("helsinki"));
+  }else if(view==="hku"){
+    openPanel("📚 Courses — HKU",
+      '<div class="nav-row"><button class="nav-btn" id="backCat">← University Selection</button></div>'+
+      '<p class="crumb">University Selection → The University of Hong Kong</p>'+
+      '<div class="area-row">'+HKU_AREAS.map((a,i)=>'<button class="area-card" data-area="'+i+'">'+a.name+"<small>"+a.sub+"</small></button>").join("")+"</div>");
+    $("#backCat").addEventListener("click",()=>showCourses("catalogue"));
+    $$("[data-area]").forEach(b=>b.addEventListener("click",()=>showCourses("area",+b.dataset.area)));
+  }else if(view==="area"){
+    const a=HKU_AREAS[areaIdx];
+    openPanel("📚 "+a.name,
+      '<div class="nav-row"><button class="nav-btn" id="backHKU">← HKU areas</button></div>'+
+      '<p class="crumb">University Selection → HKU → '+a.name+" ("+a.sub+")</p>"+
+      bookRow(a.courses,a.color));
+    $("#backHKU").addEventListener("click",()=>showCourses("hku"));
+    bindBooks(a.courses,"The University of Hong Kong",a.name);
+  }else if(view==="helsinki"){
+    openPanel("📚 Courses — Helsinki",
+      '<div class="nav-row"><button class="nav-btn" id="backCat">← University Selection</button></div>'+
+      '<p class="crumb">University Selection → University of Helsinki (Exchange, 2026)</p>'+
+      bookRow(HELSINKI,"#5fb3a1"));
+    $("#backCat").addEventListener("click",()=>showCourses("catalogue"));
+    bindBooks(HELSINKI,"University of Helsinki","Exchange");
+  }
+}
+function showCoursework(folderId){
+  if(!folderId){
+    openPanel("📁 Coursework",
+      '<div class="nav-row"><button class="nav-btn" id="backEdu">← Education</button></div>'+
+      '<div class="desktop">'+FOLDERS.map(f=>'<button class="folder" data-folder="'+f.id+'"><span class="fic">📁</span><span class="fname2">'+f.name+"</span></button>").join("")+"</div>"+
+      '<div class="note">Awaiting upload: Psychology coursework — PSYC2019 / PSYC2009 / PSYC2020 / PSYC2007 (available on request); CAES9205 bibliographic essay (2027, in progress).</div>');
+    $("#backEdu").addEventListener("click",()=>showSection("education"));
+    $$("[data-folder]").forEach(b=>b.addEventListener("click",()=>showCoursework(b.dataset.folder)));
+  }else{
+    const f=FOLDERS.find(x=>x.id===folderId);
+    openPanel("📁 Coursework",
+      '<div class="nav-row"><button class="nav-btn" id="backDesk">← Desktop</button></div>'+
+      '<div class="finder"><div class="finder-bar"><span class="dots"><i></i><i></i><i></i></span><b>'+f.name+"</b></div>"+
+      f.docs.map(d=>'<a class="doc" href="'+d[3]+'" target="_blank" rel="noopener"><span class="dic">'+(d[2]==="PDF"?"📄":"🌐")+'</span><span><h4>'+d[0]+"</h4><p>"+d[1]+'</p></span><span class="chip">'+d[2]+"</span></a>").join("")+
+      "</div>");
+    $("#backDesk").addEventListener("click",()=>showCoursework(null));
+  }
+}
+</script>
+</body>
+</html>
