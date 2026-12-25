@@ -262,6 +262,23 @@ html,body{max-width:100%;overflow-x:clip}
 .shelf{padding-left:1.6cqw;padding-right:1.6cqw}
 .freezer .shelf{padding-left:2.6cqw;padding-right:2.6cqw}
 .food .tag{max-width:100%}
+/* My Designs gallery (julie, 2026-12-25): 3 posts in 1 row.
+   Scoped via :has(.design-img) so only the My Designs overlay becomes a
+   3-column grid; every other section's cards are untouched. Images keep
+   width:100% of their (now much narrower) card, aspect ratio preserved,
+   no cropping. */
+.panel-body:has(.design-img){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.panel-body:has(.design-img) .card{margin:0;padding:10px 10px 12px;min-width:0}
+.panel-body:has(.design-img) .card h3{margin:0 0 8px;font-size:14.5px;line-height:1.3;overflow-wrap:break-word}
+.panel-body:has(.design-img) .card p{font-size:13px;line-height:1.45;margin:0;overflow-wrap:break-word}
+.panel-body:has(.design-img) .design-img{margin-bottom:8px}
+@media (max-width:640px){
+ .panel-body:has(.design-img){gap:8px}
+ .panel-body:has(.design-img) .card{padding:7px 7px 9px;border-radius:10px}
+ .panel-body:has(.design-img) .card h3{font-size:11.5px;margin-bottom:6px}
+ .panel-body:has(.design-img) .card p{font-size:11px;line-height:1.4}
+ .panel-body:has(.design-img) .design-img{border-radius:8px;margin-bottom:6px}
+}
 </style>
 </head>
 <body>
